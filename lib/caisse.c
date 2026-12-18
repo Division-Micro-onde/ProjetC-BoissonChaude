@@ -2,6 +2,6 @@
 #include <stdlib.h>
 
 int caisse() {
-    printf("Hello, World!\n");
+    printf("test\n");
     return 0;
 }
