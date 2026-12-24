@@ -1,6 +1,6 @@
 # Changelog
 
-## [Non publie] - 2026-12-24
+## 2026-12-24 / V0.01
 
 ### Ajouts
 
