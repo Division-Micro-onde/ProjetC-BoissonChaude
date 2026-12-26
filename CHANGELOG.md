@@ -13,6 +13,22 @@
 - Ajout du retrait d'une unite lors d'une vente.
 - Ajout de l'approvisionnement du stock par quantite.
 
+## 2026-12-26 / V0.1.2
+
+### Ajouts
+
+- Ajout des illustrations du catalogue des boissons.
+- Ajout de la gestion quantitative du retrait de stock.
+- Ajout des validations d'index et de quantite pour les operations sur les boissons.
+- Ajout d'une convention cohérente des retours : `0` pour une reussite et `1` pour une erreur.
+
+### Modifications
+
+- Passage des noms du module, des fonctions et du type `Boisson` au format camelCase.
+- Renommage des fonctions du module en `boissonInitialiser`, `boissonDisponible`, `boissonRetirerStock` et `boissonApprovisionner`.
+- Déplacement et correction du module vers les fichiers `lib/boisson.c` et `headers/boisson.h`.
+- Correction de la compilation et de l'indentation du module boisson.
+
 ## 2026-12-26 / V0.1.3
 
 ### Ajouts
@@ -21,3 +37,9 @@
 - Compilation des fichiers `.o` dans le dossier `bin/`.
 - Placement de l'executable dans le dossier `bin/`.
 - Compilation avec les options GCC `-Wall -Wextra`.
+
+## 2026-12-26 / V0.1.4
+
+### Ajouts
+
+- Ajout de la fonction `boissonDefinirstock` et `boissonDefinirPrix`.

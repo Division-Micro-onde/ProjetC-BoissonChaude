@@ -109,3 +109,27 @@ int boissonApprovisionner(boisson catalogue[], int index, int quantite)
     
     return 0;
 }
+
+int boissonDefinirstock(boisson catalogue[], int index, int quantite)
+{
+    if (index < 0 || index >= NBBOISSON || quantite < 0)
+    {
+        return 1;
+    }
+
+    catalogue[index].stock = quantite;
+
+    return 0;
+}
+
+int boissonDefinirPrix(boisson catalogue[], int index, int prix)
+{
+    if (index < 0 || index >= NBBOISSON || prix < 0)
+    {
+        return 1;
+    }
+
+    catalogue[index].prix = prix;
+
+    return 0;
+}
