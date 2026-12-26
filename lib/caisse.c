@@ -104,6 +104,6 @@ void remboursement(int montantTotal, int prix, int pieces[6], Caisse etat) {
     }
 }
 
-void remboursementImpossible(int montanttotal) {
-    int monnaie = montanttotal;
+void remboursementImpossible(int montantTotal) {
+    int monnaie = montantTotal;
 }
