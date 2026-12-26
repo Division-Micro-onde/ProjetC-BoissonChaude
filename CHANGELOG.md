@@ -54,5 +54,3 @@
 
 ## Modification
 - Amélioration et optimisation de `Makefile`.
-
-
