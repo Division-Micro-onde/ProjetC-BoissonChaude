@@ -43,3 +43,14 @@
 ### Ajouts
 
 - Ajout de la fonction `boissonDefinirstock` et `boissonDefinirPrix`.
+- Ajout du module `interface`.
+- Ajout des fonctions `gotoxy` et `clear` pour positionner le curseur et effacer l'affichage du terminal.
+- Ajout de `listDrinks` pour afficher les boissons, leurs prix, leur stock et leur identifiant.
+- Ajout de `printRow` et `displayDrinks` pour preparer l'affichage du catalogue sur plusieurs colonnes.
+- Ajout de `getCode` pour demander le code du proprietaire.
+- Ajout de `getFDC` pour saisir les quantites de pieces du fond de caisse.
+- Ajout de `getStock` pour selectionner une boisson et saisir son nouveau stock.
+- Ajout de `pickDrinks` pour afficher le catalogue et saisir le choix de la boisson.
+
+## Modification
+- Amélioration et optimisation de `Makefile`.
