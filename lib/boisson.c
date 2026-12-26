@@ -4,9 +4,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void boissonInitialiser(Boisson catalogue[])
+void boissonInitialiser(boisson catalogue[])
 {
-    catalogue[0] = (Boisson) {
+    catalogue[0] = (boisson) {
         .nom = "Cappuccino",
         .prix = 80,
         .stock = 0,
@@ -17,7 +17,7 @@ void boissonInitialiser(Boisson catalogue[])
         }
     };
 
-    catalogue[1] = (Boisson) {
+    catalogue[1] = (boisson) {
         .nom = "Expresso",
         .prix = 70,
         .stock = 0,
@@ -28,7 +28,7 @@ void boissonInitialiser(Boisson catalogue[])
         }
     };
 
-    catalogue[2] = (Boisson) {
+    catalogue[2] = (boisson) {
         .nom = "Chocolat",
         .prix = 120,
         .stock = 0,
@@ -39,7 +39,7 @@ void boissonInitialiser(Boisson catalogue[])
         }
     };
 
-    catalogue[3] = (Boisson) {
+    catalogue[3] = (boisson) {
         .nom = "The citron",
         .prix = 110,
         .stock = 0,
@@ -50,7 +50,7 @@ void boissonInitialiser(Boisson catalogue[])
         }
     };
 
-    catalogue[4] = (Boisson) {
+    catalogue[4] = (boisson) {
         .nom = "Potage",
         .prix = 180,
         .stock = 0,
@@ -62,7 +62,7 @@ void boissonInitialiser(Boisson catalogue[])
     };
 }
 
-int boissonDisponible(const Boisson catalogue[], int index)
+int boissonDisponible(const boisson catalogue[], int index)
 {
     if (index < 0 || index >= NBBOISSON) {
         return 1;
@@ -75,7 +75,7 @@ int boissonDisponible(const Boisson catalogue[], int index)
     return 1;
 }
 
-int boissonRetirerStock(Boisson catalogue[], int index, int quantite)
+int boissonRetirerStock(boisson catalogue[], int index, int quantite)
 {
     if (boissonDisponible(catalogue, index)) {
         return 1;
@@ -89,7 +89,7 @@ int boissonRetirerStock(Boisson catalogue[], int index, int quantite)
     return 1;
 }
 
-int boissonApprovisionner(Boisson catalogue[], int index, int quantite)
+int boissonApprovisionner(boisson catalogue[], int index, int quantite)
 {
     if (index < 0 || index >= NBBOISSON || quantite <= 0) {
         return 1;

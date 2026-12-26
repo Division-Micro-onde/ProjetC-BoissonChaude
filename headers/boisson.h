@@ -8,14 +8,14 @@ typedef struct {
     int prix;
     int stock;
     char *illustration[3][4];
-} Boisson;
+} boisson;
 
-void boissonInitialiser(Boisson catalogue[]);
+void boissonInitialiser(boisson catalogue[]);
 
-int boissonDisponible(const Boisson catalogue[], int index);
+int boissonDisponible(const boisson catalogue[], int index);
 
-int boissonRetirerStock(Boisson catalogue[], int index, int quantite);
+int boissonRetirerStock(boisson catalogue[], int index, int quantite);
 
-int boissonApprovisionner(Boisson catalogue[], int index, int quantite);
+int boissonApprovisionner(boisson catalogue[], int index, int quantite);
 
 #endif  
