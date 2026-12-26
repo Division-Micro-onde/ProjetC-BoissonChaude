@@ -1,26 +1,17 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Iheaders
-
 BIN_DIR = bin
-TARGET = $(BIN_DIR)/boisson
+TARGET = $(BIN_DIR)/ProjetC-BoissonChaude
 SOURCES = main.c $(wildcard lib/*.c)
-OBJECTS = $(addprefix $(BIN_DIR)/,$(notdir $(SOURCES:.c=.o)))
-
-VPATH = lib
-HEADERS = $(wildcard headers/*.h)
-
 .PHONY: all clean
 
-all: $(TARGET)
-
-$(TARGET): $(OBJECTS)
-	$(CC) $(CFLAGS) $(OBJECTS) -o $(TARGET)
-
-$(BIN_DIR)/%.o: %.c $(HEADERS) | $(BIN_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
-
-$(BIN_DIR):
+all: clean
 	mkdir -p $(BIN_DIR)
+	$(CC) $(CFLAGS) -c $(SOURCES)
+	mv *.o $(BIN_DIR)/
+	$(CC) $(BIN_DIR)/*.o -o $(TARGET)
+	rm -f $(BIN_DIR)/*.o
+	./$(TARGET)
 
 clean:
-	rm -f $(BIN_DIR)/*.o $(TARGET)
+	rm -rf $(BIN_DIR)
