@@ -1,12 +1,13 @@
-#include "../headers/boissons.h"
+#include "../headers/boisson.h"
 
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-void boissons_initialiser(Boisson catalogue[])
+void boissonInitialiser(boisson catalogue[])
 {
-    catalogue[0] = (Boisson) {
+    catalogue[0] = (boisson)
+    {
         .nom = "Cappuccino",
         .prix = 80,
         .stock = 0,
@@ -17,7 +18,8 @@ void boissons_initialiser(Boisson catalogue[])
         }
     };
 
-    catalogue[1] = (Boisson) {
+    catalogue[1] = (boisson)
+    {
         .nom = "Expresso",
         .prix = 70,
         .stock = 0,
@@ -28,7 +30,8 @@ void boissons_initialiser(Boisson catalogue[])
         }
     };
 
-    catalogue[2] = (Boisson) {
+    catalogue[2] = (boisson)
+    {
         .nom = "Chocolat",
         .prix = 120,
         .stock = 0,
@@ -39,7 +42,8 @@ void boissons_initialiser(Boisson catalogue[])
         }
     };
 
-    catalogue[3] = (Boisson) {
+    catalogue[3] = (boisson)
+    {
         .nom = "The citron",
         .prix = 110,
         .stock = 0,
@@ -50,7 +54,8 @@ void boissons_initialiser(Boisson catalogue[])
         }
     };
 
-    catalogue[4] = (Boisson) {
+    catalogue[4] = (boisson)
+    {
         .nom = "Potage",
         .prix = 180,
         .stock = 0,
@@ -62,35 +67,45 @@ void boissons_initialiser(Boisson catalogue[])
     };
 }
 
-int boissons_disponible(const Boisson catalogue[], int index)
+int boissonDisponible(const boisson catalogue[], int index)
 {
-    if (index < 0 || index >= NB_BOISSONS) {
-        return 0;
-    }
-
-    if (catalogue[index].stock > 0) {
+    if (index < 0 || index >= NBBOISSON)
+    {
         return 1;
     }
 
-    return 0;
-}
-
-int boissons_retirer_stock(Boisson catalogue[], int index)
-{
-    if (!boissons_disponible(catalogue, index)) {
+    if (catalogue[index].stock > 0)
+    {
         return 0;
     }
 
-    catalogue[index].stock = catalogue[index].stock - 1;
     return 1;
 }
 
-int boissons_approvisionner(Boisson catalogue[], int index, int quantite)
+int boissonRetirerStock(boisson catalogue[], int index, int quantite)
 {
-    if (index < 0 || index >= NB_BOISSONS || quantite <= 0) {
+    if (boissonDisponible(catalogue, index))
+    {
+        return 1;
+    }
+
+    if (catalogue[index].stock >= quantite)
+    {
+        catalogue[index].stock = catalogue[index].stock - quantite;
         return 0;
+    }
+
+    return 1;
+}
+
+int boissonApprovisionner(boisson catalogue[], int index, int quantite)
+{
+    if (index < 0 || index >= NBBOISSON || quantite <= 0)
+    {
+        return 1;
     }
 
     catalogue[index].stock = catalogue[index].stock + quantite;
-    return 1;
+    
+    return 0;
 }
