@@ -5,12 +5,12 @@
 
 void gotoxy(int x, int y);
 void clear();
-void listDrinks(boisson stock[], int size);
-void printRow(boisson stock[], int size, int columns, int rows, int r);
-void displayDrinks(boisson stock[], int size, int columns);
+void listDrinks(boisson catalogue[], int size);
+void printRow(boisson catalogue[], int size, int columns, int rows, int r);
+void displayDrinks(boisson catalogue[], int size, int columns);
 void getCode(char *pass);
 void getFDC(int piece[]);
-void getStock(boisson stock[], int size, int order[]);
-void pickDrinks(boisson stock[], int size, int *order);
+void getStock(boisson catalogue[], int size, int order[]);
+void pickDrinks(boisson catalogue[], int size, int *order);
 
 #endif

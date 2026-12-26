@@ -15,23 +15,23 @@ void clear()
   gotoxy(1,1);
   fflush(stdout);
 }
-void listDrinks(boisson stock[], int size)
+void listDrinks(boisson catalogue[], int size)
 {
   for (int i = 0; i < size; i++)
   {
-    printf("%d - %s : %.2f€ - %d in stock\n", i, stock[i].nom, stock[i].prix / 100.0, stock[i].stock);
+    printf("%d - %s : %.2f€ - %d  in stock\n", i, catalogue[i].nom, catalogue[i].prix / 100.0, catalogue[i].stock);
   }
 }
-void printRow(boisson stock[], int size, int columns, int rows, int r)
+void printRow(boisson catalogue[], int size, int columns, int rows, int r)
 {
   printf("WIP");
 }
-void displayDrinks(boisson stock[], int size, int columns)
+void displayDrinks(boisson catalogue[], int size, int columns)
 {
   int rows = (size + columns - 1) / columns;
   for(int r = 0; r < rows; r++)
   {
-    printRow(stock,size,columns,rows,r);
+    printRow(catalogue,size,columns,rows,r);
   }
 }
 void getCode(char *pass)
@@ -49,29 +49,30 @@ void getFDC(int piece[])
   scanf("%d",&piece[1]);
   printf("Nombre de pieces de 0.50€ : ");
   scanf("%d",&piece[2]);
-  printf("Nombre de pieces de 0.25€ : ");
+  printf("Nombre de pieces de 0.20€ : ");
   scanf("%d",&piece[3]);
   printf("Nombre de pieces de 0.10€ : ");
   scanf("%d",&piece[4]);
   printf("Nombre de pieces de 0.05€ : ");
   scanf("%d",&piece[5]);
 }
-void getStock(boisson stock[], int size, int order[])
+void getStock(boisson catalogue[], int size, int order[])
 {
   int choice = 0;
   clear();
-  listDrinks(stock,size);
+  listDrinks(catalogue,size);
   printf("Tapez -1 pour quitter, ou choisissez l'ID d'une boisson : ");
   scanf("%d", &choice);
   order[0]=choice;
     if (choice == -1) return;
-  printf("Quel est le nouveau stock? ");
+  printf("Quel est le nouveau catalogue? ");
   scanf("%d",&order[1]);
 }
-void pickDrink(boisson stock[], int size, int *order)
+void pickDrinks(boisson catalogue[], int size, int *order)
 {
   clear();
-  listDrinks(stock,size);
+  listDrinks(catalogue,size);
+  printf("Pour consulter le fond de caisse, tapez 8, pour ouvrir le menu propriétaire, tapez 9\n");
   printf("Votre choix ? ");
   scanf("%d",order);
   clear();
