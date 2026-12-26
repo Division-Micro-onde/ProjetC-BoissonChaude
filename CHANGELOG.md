@@ -37,3 +37,11 @@
 - Compilation des fichiers `.o` dans le dossier `bin/`.
 - Placement de l'executable dans le dossier `bin/`.
 - Compilation avec les options GCC `-Wall -Wextra`.
+
+## 2026-12-26 / V0.1.4
+
+### Ajouts
+
+- Ajout de la fonction `boissonDefinirstock` et `boissonDefinirPrix`.
+
+
