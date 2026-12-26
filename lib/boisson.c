@@ -1,4 +1,4 @@
-#include "../headers/boissons.h"
+#include "../headers/boisson.h"
 
 #include <string.h>
 #include <stdio.h>
@@ -66,7 +66,7 @@ int boissonDisponible(const Boisson catalogue[], int index)
 {
     if (index < 0 || index >= NBBOISSON) {
         return 1;
-    }
+    
 
     else if (catalogue[index].stock > 0) {
         return 0;
