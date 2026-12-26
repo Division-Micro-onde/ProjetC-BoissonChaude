@@ -15,7 +15,7 @@ void clear()
   gotoxy(1,1);
   fflush(stdout);
 }
-void list(boisson stock[], int size)
+void listDrinks(boisson stock[], int size)
 {
   for (int i = 0; i < size; i++)
   {
@@ -26,7 +26,7 @@ void printRow(boisson stock[], int size, int columns, int rows, int r)
 {
   printf("WIP");
 }
-void display(boisson stock[], int size, int columns)
+void displayDrinks(boisson stock[], int size, int columns)
 {
   int rows = (size + columns - 1) / columns;
   for(int r = 0; r < rows; r++)
@@ -34,13 +34,13 @@ void display(boisson stock[], int size, int columns)
     printRow(stock,size,columns,rows,r);
   }
 }
-void code(char *pass)
+void getCode(char *pass)
 {
   clear();
   printf("Code Proprietaire : ");
   scanf("%s",pass);
 }
-void fdc(int piece[])
+void getFDC(int piece[])
 {
   clear();
   printf("Nombre de pieces de 2.00€ : ");
@@ -56,11 +56,11 @@ void fdc(int piece[])
   printf("Nombre de pieces de 0.05€ : ");
   scanf("%d",&piece[5]);
 }
-void restock(boisson stock[], int size, int order[])
+void getStock(boisson stock[], int size, int order[])
 {
   int choice = 0;
   clear();
-  list(stock,size);
+  listDrinks(stock,size);
   printf("Tapez 0 pour quitter, ou choisissez l'ID d'une boisson : ");
   scanf("%d", &choice);
   order[0]=choice;
@@ -68,11 +68,11 @@ void restock(boisson stock[], int size, int order[])
   printf("Quel est le nouveau stock? ");
   scanf("%d",&order[1]);
 }
-void pick(boisson stock[], int size, int *order)
+void pickDrink(boisson stock[], int size, int *order)
 {
   clear();
-  list(stock,size);
+  listDrinks(stock,size);
   printf("Votre choix ? ");
-  scanf("%d",&order);
+  scanf("%d",order);
   clear();
 }
