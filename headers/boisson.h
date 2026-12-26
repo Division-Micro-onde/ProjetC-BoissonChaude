@@ -1,7 +1,7 @@
 #ifndef BOISSON_H
 #define BOISSON_H
 
-#define NBBOISSON 5 // Nombre de boissons disponibles ; Temporairement défini à 5 par défaut
+#define NBBOISSON 5 // Nombre de boisson disponibles ; Temporairement défini à 5 par défaut
 
 typedef struct {
     char nom[30];
