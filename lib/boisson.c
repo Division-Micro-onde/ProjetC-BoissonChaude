@@ -6,7 +6,8 @@
 
 void boissonInitialiser(boisson catalogue[])
 {
-    catalogue[0] = (boisson) {
+    catalogue[0] = (boisson)
+    {
         .nom = "Cappuccino",
         .prix = 80,
         .stock = 0,
@@ -17,7 +18,8 @@ void boissonInitialiser(boisson catalogue[])
         }
     };
 
-    catalogue[1] = (boisson) {
+    catalogue[1] = (boisson)
+    {
         .nom = "Expresso",
         .prix = 70,
         .stock = 0,
@@ -28,7 +30,8 @@ void boissonInitialiser(boisson catalogue[])
         }
     };
 
-    catalogue[2] = (boisson) {
+    catalogue[2] = (boisson)
+    {
         .nom = "Chocolat",
         .prix = 120,
         .stock = 0,
@@ -39,7 +42,8 @@ void boissonInitialiser(boisson catalogue[])
         }
     };
 
-    catalogue[3] = (boisson) {
+    catalogue[3] = (boisson)
+    {
         .nom = "The citron",
         .prix = 110,
         .stock = 0,
@@ -50,7 +54,8 @@ void boissonInitialiser(boisson catalogue[])
         }
     };
 
-    catalogue[4] = (boisson) {
+    catalogue[4] = (boisson)
+    {
         .nom = "Potage",
         .prix = 180,
         .stock = 0,
@@ -64,11 +69,13 @@ void boissonInitialiser(boisson catalogue[])
 
 int boissonDisponible(const boisson catalogue[], int index)
 {
-    if (index < 0 || index >= NBBOISSON) {
+    if (index < 0 || index >= NBBOISSON)
+    {
         return 1;
     }
 
-    if (catalogue[index].stock > 0) {
+    if (catalogue[index].stock > 0)
+    {
         return 0;
     }
 
@@ -77,11 +84,13 @@ int boissonDisponible(const boisson catalogue[], int index)
 
 int boissonRetirerStock(boisson catalogue[], int index, int quantite)
 {
-    if (boissonDisponible(catalogue, index)) {
+    if (boissonDisponible(catalogue, index))
+    {
         return 1;
     }
 
-    if (catalogue[index].stock >= quantite) {
+    if (catalogue[index].stock >= quantite)
+    {
         catalogue[index].stock = catalogue[index].stock - quantite;
         return 0;
     }
@@ -91,10 +100,12 @@ int boissonRetirerStock(boisson catalogue[], int index, int quantite)
 
 int boissonApprovisionner(boisson catalogue[], int index, int quantite)
 {
-    if (index < 0 || index >= NBBOISSON || quantite <= 0) {
+    if (index < 0 || index >= NBBOISSON || quantite <= 0)
+    {
         return 1;
     }
 
     catalogue[index].stock = catalogue[index].stock + quantite;
+    
     return 0;
 }
