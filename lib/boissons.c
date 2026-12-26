@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void boissons_initialiser(Boisson catalogue[])
+void boissonsInitialiser(Boisson catalogue[])
 {
     catalogue[0] = (Boisson) {
         .nom = "Cappuccino",
@@ -62,35 +62,39 @@ void boissons_initialiser(Boisson catalogue[])
     };
 }
 
-int boissons_disponible(const Boisson catalogue[], int index)
+int boissonsDisponible(const Boisson catalogue[], int index)
 {
-    if (index < 0 || index >= NB_BOISSONS) {
-        return 0;
-    }
-
-    if (catalogue[index].stock > 0) {
+    if (index < 0 || index >= NBBOISSON) {
         return 1;
     }
 
-    return 0;
-}
-
-int boissons_retirer_stock(Boisson catalogue[], int index)
-{
-    if (!boissons_disponible(catalogue, index)) {
+    else if (catalogue[index].stock > 0) {
         return 0;
     }
 
-    catalogue[index].stock = catalogue[index].stock - 1;
     return 1;
 }
 
-int boissons_approvisionner(Boisson catalogue[], int index, int quantite)
+int boissonsRetirerStock(Boisson catalogue[], int index, int quantite)
 {
-    if (index < 0 || index >= NB_BOISSONS || quantite <= 0) {
+    if (boissonsDisponible(catalogue, index)) {
+        return 1;
+    }
+
+    if (catalogue[index].stock >= quantite) {
+        catalogue[index].stock = catalogue[index].stock - quantite;
         return 0;
+    }
+
+    return 1;
+}
+
+int boissonsApprovisionner(Boisson catalogue[], int index, int quantite)
+{
+    if (index < 0 || index >= NBBOISSON || quantite <= 0) {
+        return 1;
     }
 
     catalogue[index].stock = catalogue[index].stock + quantite;
-    return 1;
+    return 0;
 }
