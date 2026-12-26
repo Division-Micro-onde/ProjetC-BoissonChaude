@@ -43,5 +43,3 @@
 ### Ajouts
 
 - Ajout de la fonction `boissonDefinirstock` et `boissonDefinirPrix`.
-
-
