@@ -61,10 +61,10 @@ void getStock(boisson stock[], int size, int order[])
   int choice = 0;
   clear();
   listDrinks(stock,size);
-  printf("Tapez 0 pour quitter, ou choisissez l'ID d'une boisson : ");
+  printf("Tapez -1 pour quitter, ou choisissez l'ID d'une boisson : ");
   scanf("%d", &choice);
   order[0]=choice;
-    if (choice == 0) return;
+    if (choice == -1) return;
   printf("Quel est le nouveau stock? ");
   scanf("%d",&order[1]);
 }
