@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void boissonsInitialiser(Boisson catalogue[])
+void boissonInitialiser(Boisson catalogue[])
 {
     catalogue[0] = (Boisson) {
         .nom = "Cappuccino",
@@ -62,7 +62,7 @@ void boissonsInitialiser(Boisson catalogue[])
     };
 }
 
-int boissonsDisponible(const Boisson catalogue[], int index)
+int boissonDisponible(const Boisson catalogue[], int index)
 {
     if (index < 0 || index >= NBBOISSON) {
         return 1;
@@ -75,9 +75,9 @@ int boissonsDisponible(const Boisson catalogue[], int index)
     return 1;
 }
 
-int boissonsRetirerStock(Boisson catalogue[], int index, int quantite)
+int boissonRetirerStock(Boisson catalogue[], int index, int quantite)
 {
-    if (boissonsDisponible(catalogue, index)) {
+    if (boissonDisponible(catalogue, index)) {
         return 1;
     }
 
@@ -89,7 +89,7 @@ int boissonsRetirerStock(Boisson catalogue[], int index, int quantite)
     return 1;
 }
 
-int boissonsApprovisionner(Boisson catalogue[], int index, int quantite)
+int boissonApprovisionner(Boisson catalogue[], int index, int quantite)
 {
     if (index < 0 || index >= NBBOISSON || quantite <= 0) {
         return 1;
