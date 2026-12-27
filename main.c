@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdbool.h>
 #include "boisson.h"
 #include "interface.h"
 #include "caisse.h"
@@ -9,7 +10,7 @@
 
 int main()
 {
-  bool running = true;
+  bool running = 1;
   boisson catalogue[32];
   Caisse etatCaisse;
   boissonInitialiser(catalogue);
@@ -53,7 +54,7 @@ int main()
         printf("WIP");
       }
     }
-    else if (order[0] < size)
+    else if (order[0] < size && order[0] >= 0)
     {
       if (!renduPossible(order[1],catalogue[order[0]].prix/100.0,etatCaisse))
       {
@@ -65,7 +66,7 @@ int main()
       }
       else
       {
-        remboursement(order[1],catalogue[order[0]].prix,etatCaisse);
+        remboursement(order[1],catalogue[order[0]].prix/100.0,etatCaisse);
         ajouterCaisse(order[1]/100.0, etatCaisse);
       }
 

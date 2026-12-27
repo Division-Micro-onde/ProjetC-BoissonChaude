@@ -38,7 +38,7 @@ void getCode(char *pass)
 {
   clear();
   printf("Code Proprietaire : ");
-  scanf("%s",pass);
+  scanf("%24s",pass);
 }
 void getFDC(int piece[])
 {
