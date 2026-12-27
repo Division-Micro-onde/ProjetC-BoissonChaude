@@ -54,3 +54,38 @@
 
 ## Modification
 - Amélioration et optimisation de `Makefile`.
+
+
+## 2026-12-26 / V0.1.5
+
+### Ajouts
+
+- Ajout du module `caisse` pour gerer les pieces disponibles dans la machine.
+- Ajout du type `Caisse` et du header `headers/caisse.h`.
+- Ajout des fonctions `caisse`, `estDisponible`, `ajouterCaisse` et `enleverCaisse`.
+- Ajout des fonctions `encaissement`, `renduPossible` et `remboursement`.
+
+### Modifications
+
+- Correction du nom de la fonction `boissonDefinirstock` en `boissonDefinirStock`.
+
+## 2026-12-27 / V0.2.0
+
+### Ajouts
+
+- Ajout du point d'entree complet `main.c` du programme.
+- Initialisation du catalogue des boissons et de la caisse depuis le programme principal.
+- Ajout de la saisie du code proprietaire au demarrage.
+- Ajout de la configuration initiale du stock des boissons.
+- Ajout de la saisie du fond de caisse compose de six types de pieces.
+- Ajout de la boucle principale de selection des boissons.
+- Ajout des commandes `8` pour consulter le fond de caisse et `9` pour ouvrir le menu proprietaire, avec verification du code.
+- Ajout de l'appel aux fonctions de retrait de stock, de verification du rendu, de remboursement et d'encaissement lors d'une vente.
+
+### Modifications
+
+- Modification de `pickDrinks` pour recuperer l'identifiant de la boisson ainsi que la piece inseree.
+- Ajout dans `pickDrinks` de la conversion des choix `0` a `5` en montants de 200, 100, 50, 20, 10 et 5 centimes.
+- Modification de la signature de `pickDrinks` dans `interface.h` pour utiliser un tableau d'ordres.
+- Limitation de la saisie du code proprietaire a 24 caracteres dans `getCode`.
+- Ajout dans `main.c` de la validation des identifiants de boissons negatifs.
