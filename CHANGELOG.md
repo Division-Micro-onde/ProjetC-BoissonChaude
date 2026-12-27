@@ -73,19 +73,21 @@
 
 ### Ajouts
 
-- Ajout du point d'entree complet `main.c` du programme.
-- Initialisation du catalogue des boissons et de la caisse depuis le programme principal.
-- Ajout de la saisie du code proprietaire au demarrage.
-- Ajout de la configuration initiale du stock des boissons.
-- Ajout de la saisie du fond de caisse compose de six types de pieces.
-- Ajout de la boucle principale de selection des boissons.
-- Ajout des commandes `8` pour consulter le fond de caisse et `9` pour ouvrir le menu proprietaire, avec verification du code.
-- Ajout de l'appel aux fonctions de retrait de stock, de verification du rendu, de remboursement et d'encaissement lors d'une vente.
+- Remplacement du message de demarrage de `main.c` par l'enchainement complet de l'application.
+- Initialisation du catalogue des boissons avec `boissonInitialiser`.
+- Initialisation de la caisse avec les valeurs saisies pour les six types de pieces.
+- Saisie du code proprietaire au demarrage.
+- Configuration initiale du stock des boissons via `getStock` jusqu'au choix `-1`.
+- Saisie du fond de caisse via `getFDC`.
+- Ajout de la boucle principale permettant de choisir une boisson ou une commande speciale.
+- Ajout du traitement de la commande `8` pour saisir puis verifier le code proprietaire avant l'ouverture des informations de caisse.
+- Ajout du traitement de la commande `9` pour saisir puis verifier le code proprietaire avant l'ouverture du menu proprietaire.
+- Ajout du traitement d'une vente : verification de la disponibilite, verification du rendu, retrait du stock, remboursement et ajout de la piece encaissee.
 
 ### Modifications
 
-- Modification de `pickDrinks` pour recuperer l'identifiant de la boisson ainsi que la piece inseree.
-- Ajout dans `pickDrinks` de la conversion des choix `0` a `5` en montants de 200, 100, 50, 20, 10 et 5 centimes.
-- Modification de la signature de `pickDrinks` dans `interface.h` pour utiliser un tableau d'ordres.
+- Modification de `pickDrinks` pour recuperer simultanement l'identifiant de la boisson et l'indice de la piece inseree.
+- Conversion dans `pickDrinks` des choix `0` a `5` en montants de 200, 100, 50, 20, 10 et 5 centimes.
+- Modification de la signature de `pickDrinks` dans `headers/interface.h` : passage d'un pointeur vers un tableau `int order[]`.
 - Limitation de la saisie du code proprietaire a 24 caracteres dans `getCode`.
-- Ajout dans `main.c` de la validation des identifiants de boissons negatifs.
+- Ajout dans `main.c` d'une validation empechant la selection d'un identifiant de boisson negatif.
