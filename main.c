@@ -1,11 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
-#include "boisson.h"
-#include "interface.h"
-#include "caisse.h"
-
-
 
 int main()
 {
