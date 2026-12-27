@@ -110,7 +110,7 @@ int boissonApprovisionner(boisson catalogue[], int index, int quantite)
     return 0;
 }
 
-int boissonDefinirstock(boisson catalogue[], int index, int quantite)
+int boissonDefinirStock(boisson catalogue[], int index, int quantite)
 {
     if (index < 0 || index >= NBBOISSON || quantite < 0)
     {

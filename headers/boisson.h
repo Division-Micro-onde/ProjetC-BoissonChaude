@@ -18,7 +18,7 @@ int boissonRetirerStock(boisson catalogue[], int index, int quantite);
 
 int boissonApprovisionner(boisson catalogue[], int index, int quantite);
 
-int boissonDefinirstock(boisson catalogue[], int index, int quantite);
+int boissonDefinirStock(boisson catalogue[], int index, int quantite);
 
 int boissonDefinirPrix(boisson catalogue[], int index, int prix);
 
