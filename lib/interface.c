@@ -68,12 +68,42 @@ void getStock(boisson catalogue[], int size, int order[])
   printf("Quel est le nouveau catalogue? ");
   scanf("%d",&order[1]);
 }
-void pickDrinks(boisson catalogue[], int size, int *order)
+void pickDrinks(boisson catalogue[], int size, int order[])
 {
   clear();
   listDrinks(catalogue,size);
   printf("Pour consulter le fond de caisse, tapez 8, pour ouvrir le menu propriétaire, tapez 9\n");
   printf("Votre choix ? ");
-  scanf("%d",order);
+  scanf("%d",&order[0]);
+  if (order[0] != 8 && order[0] != 9)
+  {
+    printf("Pour utiliser une piece de 2.00€ : Tapez 0\n");
+    printf("Pour utiliser une piece de 1.00€ : Tapez 1\n");
+    printf("Pour utiliser une piece de 0.50€ : Tapez 2\n");
+    printf("Pour utiliser une piece de 0.20€ : Tapez 3\n");
+    printf("Pour utiliser une piece de 0.10€ : Tapez 4\n");
+    printf("Pour utiliser une piece de 0.05€ : Tapez 5\n");
+    scanf("%d",&order[1]);
+    switch (order[1])
+    {
+      case 0:
+      order[1]=200;
+      break;
+      case 1:
+      order[1]=100;
+      break;
+      case 2:
+      order[1]=50;
+      break;
+      case 3:
+      order[1]=20;
+      break;
+      case 4:
+      order[1]=10;
+      break;
+      case 5:
+      order[1]=5;
+    }
+  }
   clear();
 }
