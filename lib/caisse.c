@@ -1,109 +1,182 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "caisse.h"
 
-typedef int Caisse[6];
-//pieces[6] = {2.0, 1.0, 0.50, 0.20, 0.10, 0.05};  valeurs des pièces en euros
+// valeurs des pieces en centimes
+static const int valeurPieces[6] = {200, 100, 50, 20, 10, 5};
 
-void caisse(Caisse etat, int pieces[6]) {
-    // Structure de la caisse avec les pieces et leur quantite respectives rangees dans un tableau 2D
-    for(int i = 0; i < 6; i++) {
-        printf("Nombrede pieces de %f euros : ", pieces[i]);
-        scanf("%d", &etat[i]);
+// convertir un montant en euros en centimes (le + 0.5f evite les erreurs d'arrondi)
+static int enCentimes(float montant) {
+    return (int)(montant * 100 + 0.5f);
+}
+
+void caisse(Caisse etatCaisse, int i, int quantitéInit) {
+    // Structure de la caisse avec leur quantite respectives rangees dans un tableau
+    if (i >= 0 && i < 6 && quantitéInit >= 0) {
+        etatCaisse[i] = quantitéInit; // initialisation de la caisse avec la quantite initiale pour chaque piece
     }
 }
 
-int ajouterCaisse(int montant, Caisse etat) {
-    // mise a jour de la caisse avec le montant donne
-    // a faire : ajouter le montant dans etat a sa place (maj)
-    int montantCentimes = montant * 100; // convertir le montant en centimes pour eviter les erreurs d'arrondi
+int estDisponible(float montant, Caisse etatCaisse) {
+    // verifie si le montant est present dans le tableau pieces
+    int montantCentimes = enCentimes(montant); // convertir le montant en centimes pour eviter les erreurs d'arrondi
     switch(montantCentimes) {
         case 200:
-            etat[0]++;
-            break;
-        case 100:
-            etat[1]++;
-            break;
-        case 50:
-            etat[2]++;
-            break;
-        case 20:
-            etat[3]++;
-            break;
-        case 10:
-            etat[4]++;
-            break;
-        case 5:
-            etat[5]++;
-            break;
-        default:
-            return 1; // erreur
-    }
-    return 0;
-}
-
-int enleverCaisse(int montant, Caisse etat) {
-    // mise a jour de la caisse avec le montant donne
-    // a faire : ajouter le montant dans etat a sa place (maj)
-    int montantCentimes = montant * 100; // convertir le montant en centimes pour eviter les erreurs d'arrondi
-    switch(montantCentimes) {
-        case 200:
-            etat[0]--;
-            break;
-        case 100:
-            etat[1]--;
-            break;
-        case 50:
-            etat[2]--;
-            break;
-        case 20:
-            etat[3]--;
-            break;
-        case 10:
-            etat[4]--;
-            break;
-        case 5:
-            etat[5]--;
-            break;
-        default:
-            return 1; // erreur
-    }
-    return 0;
-}
-
-int encaissement(int montant, int montantTotal, int prix, Caisse etat) {
-    // encaissement d'un montant donne en utilisant les pieces disponibles dans la caisse
-    int montantCentimes = montant * 100; // convertir le montant en centimes pour eviter les erreurs d'arrondi
-    montantTotal += montantCentimes;
-    ajouterCaisse(montant, etat); // mise a jour de la caisse avec le montant donne
-    if (montantTotal < prix) {
-        // si le total est inferieur au prix, on donne le montant restant a encaisser
-        int prixRestant = prix - montantTotal;
-        return 1;
-    } else if (montantTotal > prix) {
-        // si le montant est superieur au prix, on affiche le montant a rendre
-        int monnaie = montantTotal - prix;
-        return 0; // remboursement a faire
-    } else if (montantTotal == prix) {
-        return 0; // pas de remboursement a faire
-    } else {
-        return 1; // erreur
-    }
-}
-
-void remboursement(int montantTotal, int prix, int pieces[6], Caisse etat) {
-    // remboursement d'un montant donne en utilisant les pieces disponibles dans la caisse
-    int monaie = montantTotal - prix;
-    double monaieEuros = monaie / 100.0; // convertir le montant en euros pour l'affichage
-    while (monaieEuros > 0) {
-        for (int i = 0; i < 6; i++) {
-            if (monaieEuros >= pieces[i] && etat[i] > 0) {
-                monaieEuros -= pieces[i];
-                enleverCaisse(pieces[i], etat);
+            if (etatCaisse[0] > 0) {
+                return 1; // disponible
             }
-        }
+            break;
+        case 100:
+            if (etatCaisse[1] > 0) {
+                return 1; // disponible
+            }
+            break;
+        case 50:
+            if (etatCaisse[2] > 0) {
+                return 1; // disponible
+            }
+            break;
+        case 20:
+            if (etatCaisse[3] > 0) {
+                return 1; // disponible
+            }
+            break;
+        case 10:
+            if (etatCaisse[4] > 0) {
+                return 1; // disponible
+            }
+            break;
+        case 5:
+            if (etatCaisse[5] > 0) {
+                return 1; // disponible
+            }
+            break;
+        default:
+            return 0; // absent
     }
+    return 0; // piece connue mais plus en stock
 }
 
-void remboursementImpossible(int montantTotal) {
-    int monnaie = montantTotal;
+int ajouterCaisse(float montant, Caisse etatCaisse) {
+    // mise a jour de la caisse avec le montant donne
+    int montantCentimes = enCentimes(montant); // convertir le montant en centimes pour eviter les erreurs d'arrondi
+    switch(montantCentimes) {
+        case 200:
+            etatCaisse[0]++;
+            break;
+        case 100:
+            etatCaisse[1]++;
+            break;
+        case 50:
+            etatCaisse[2]++;
+            break;
+        case 20:
+            etatCaisse[3]++;
+            break;
+        case 10:
+            etatCaisse[4]++;
+            break;
+        case 5:
+            etatCaisse[5]++;
+            break;
+        default:
+            return 1; // erreur
+    }
+    return 0;
+}
+
+int enleverCaisse(float montant, Caisse etatCaisse) {
+    // retirer de la caisse la piece donnee
+    if (!estDisponible(montant, etatCaisse)) {
+        return 1; // erreur : piece inexistante ou plus en stock
+    }
+    int montantCentimes = enCentimes(montant); // convertir le montant en centimes pour eviter les erreurs d'arrondi
+    switch(montantCentimes) {
+        case 200:
+            etatCaisse[0]--;
+            break;
+        case 100:
+            etatCaisse[1]--;
+            break;
+        case 50:
+            etatCaisse[2]--;
+            break;
+        case 20:
+            etatCaisse[3]--;
+            break;
+        case 10:
+            etatCaisse[4]--;
+            break;
+        case 5:
+            etatCaisse[5]--;
+            break;
+        default:
+            return 1; // erreur
+    }
+    return 0;
+}
+
+int encaissement(float montant, int *montantTotal, float prix, Caisse etatCaisse) {
+    // encaissement d'une piece : montant et prix en euros, montantTotal en centimes
+    int montantCentimes = enCentimes(montant); // convertir le montant en centimes pour eviter les erreurs d'arrondi
+    int prixCentimes = enCentimes(prix); // convertir le prix en centimes pour eviter les erreurs d'arrondi
+    if (ajouterCaisse(montant, etatCaisse) != 0) { // mise a jour de la caisse avec le montant donne
+        return 1; // erreur : piece refusee
+    }
+    *montantTotal += montantCentimes;
+    if (*montantTotal < prixCentimes) {
+        // si le total est inferieur au prix, on donne le montant restant a encaisser
+        int prixRestant = prixCentimes - *montantTotal;
+        printf("Reste a payer : %d centimes\n", prixRestant);
+        return 1;
+    } else if (*montantTotal > prixCentimes) {
+        // si le montant est superieur au prix, on affiche le montant a rendre
+        int monnaie = *montantTotal - prixCentimes;
+        printf("A rendre : %d centimes\n", monnaie);
+        return 0; // remboursement a faire
+    }
+    return 0; // pas de remboursement a faire
+}
+
+// essaie de rendre la monnaie avec les pieces a partir de l'indice i
+// en cas d'echec, la caisse reste intacte
+static int essayerRendu(int monaie, Caisse etatCaisse, int i) {
+    if (monaie == 0) {
+        return 1; // rendu possible
+    }
+    if (i >= 6) {
+        return 0; // rendu impossible
+    }
+    float piece = valeurPieces[i] / 100.0f; // piece en euros
+    if (monaie >= valeurPieces[i] && estDisponible(piece, etatCaisse)) {
+        enleverCaisse(piece, etatCaisse); // retirer la piece de la caisse
+        if (essayerRendu(monaie - valeurPieces[i], etatCaisse, i)) {
+            return 1;
+        }
+        ajouterCaisse(piece, etatCaisse); // essai rate : on remet la piece
+    }
+    return essayerRendu(monaie, etatCaisse, i + 1); // on passe a la piece suivante
+}
+
+int renduPossible(int montantTotal, float prix, Caisse etatCaisse) {
+    // verifie si le rendu est possible avec les pieces disponibles dans la caisse
+    int monaie = montantTotal - enCentimes(prix); // montant a rendre en centimes
+    if (monaie < 0 || monaie % 5 != 0) {
+        return 0;
+    }
+    // on utilise une copie de la caisse pour ne pas modifier l'etat de la caisse originale
+    Caisse copieEtatCaisse;
+    for (int i = 0; i < 6; i++) {
+        copieEtatCaisse[i] = etatCaisse[i];
+    }
+    return essayerRendu(monaie, copieEtatCaisse, 0);
+}
+
+int remboursement(int montantTotal, float prix, Caisse etatCaisse) {
+    // remboursement d'un montant donne en utilisant les pieces disponibles dans la caisse
+    int monaie = montantTotal - enCentimes(prix); // montant a rendre en centimes
+    if (!renduPossible(montantTotal, prix, etatCaisse)) {
+        return 0; // remboursement impossible
+    }
+    return essayerRendu(monaie, etatCaisse, 0); // 1 : remboursement effectue
 }
