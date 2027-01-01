@@ -1,28 +1,30 @@
+
 #ifndef STATS_H
 #define STATS_H
 
 #include "boisson.h"
 
-
-typedef struct {
-    int ventes[7][NBBOISSON];
+typedef struct
+{
+    int *ventes;
+    int nombreBoissons;
     int jourActuel;
 } Stats;
 
-void statsInitialiser(Stats *stats);
+int statsInitialiser(Stats *stats, const Catalogue *catalogue); // Initialise les statistiques selon le catalogue.
+void statsLiberer(Stats *stats); // Libère la mémoire des statistiques.
 
-void statsEnregistrerVente(Stats *stats, int indexBoisson);
+int statsSynchroniserCatalogue(Stats *stats, const Catalogue *catalogue); // Synchronise les statistiques avec le catalogue.
+int statsEnregistrerVente(Stats *stats, const Catalogue *catalogue, int indexBoisson); // Enregistre une vente.
 
-void statsObtenirVentesJour(const Stats *stats, int jour, int ventesJour[]);
+int statsObtenirVentesJour(const Stats *stats, int jour, int ventesJour[]); // Récupère les ventes d'un jour.
+int statsObtenirVentesSemaine(const Stats *stats, int *ventesSemaine); // Récupère les ventes de la semaine.
 
-void statsObtenirVentesSemaine(const Stats *stats, int ventesSemaine[][NBBOISSON]);
+long statsCalculerRecettesJour(const Stats *stats, int jour, const Catalogue *catalogue); // Calcule les recettes d'un jour.
+int statsCalculerRecettesSemaine(const Stats *stats, const Catalogue *catalogue, long recettesParJour[]); // Calcule les recettes de la semaine.
 
-long statsCalculerRecettesJour(const Stats *stats, int jour, const boisson catalogue[]);
-
-void statsCalculerRecettesSemaine(const Stats *stats, const boisson catalogue[], long recettesParJour[]);
-
-void statsNouveauJour(Stats *stats);
-
-int statsObtenirJourActuel(const Stats *stats);
+void statsNouveauJour(Stats *stats); // Passe au jour suivant.
+int statsObtenirJourActuel(const Stats *stats); // Retourne le jour actuel.
+int statsObtenirNombreBoissons(const Stats *stats); // Retourne le nombre de boissons suivies.
 
 #endif
