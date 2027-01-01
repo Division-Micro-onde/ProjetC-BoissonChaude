@@ -67,11 +67,20 @@ int boissonAjouter(Catalogue *catalogue, const char nom[], int prix, int quantit
 	catalogue->boissons[index].prix = prix;
 	catalogue->boissons[index].stock = quantite;
 
-	memset(
-		catalogue->boissons[index].illustration,
-		0,
-		sizeof(catalogue->boissons[index].illustration)
-	);
+	catalogue->boissons[index].illustration[0][0] = "█";
+	catalogue->boissons[index].illustration[0][1] = "█";
+	catalogue->boissons[index].illustration[0][2] = "█";
+	catalogue->boissons[index].illustration[0][3] = "█";
+
+	catalogue->boissons[index].illustration[1][0] = "█";
+	catalogue->boissons[index].illustration[1][1] = "█";
+	catalogue->boissons[index].illustration[1][2] = "█";
+	catalogue->boissons[index].illustration[1][3] = "█";
+
+	catalogue->boissons[index].illustration[2][0] = "█";
+	catalogue->boissons[index].illustration[2][1] = "█";
+	catalogue->boissons[index].illustration[2][2] = "█";
+	catalogue->boissons[index].illustration[2][3] = "█";
 
 	catalogue->nombre++;
 
@@ -97,17 +106,6 @@ int boissonInitialiser(Catalogue *catalogue)
 	{
 		boissonCatalogueLiberer(catalogue);
 		return 1;
-	}
-
-	for (int i = 0; i < catalogue->nombre; i++)
-	{
-		for (int ligne = 0; ligne < 3; ligne++)
-		{
-			for (int colonne = 0; colonne < 4; colonne++)
-			{
-				catalogue->boissons[i].illustration[ligne][colonne] = "█";
-			}
-		}
 	}
 
 	return 0;
