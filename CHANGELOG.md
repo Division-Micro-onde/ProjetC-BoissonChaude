@@ -60,7 +60,10 @@
 ### Ajouts
 
 - Ajout d'un catalogue dynamique de boissons avec gestion de sa capacite.
+- Ajout du type `Catalogue` regroupant le tableau dynamique de boissons, leur nombre et leur capacite.
 - Ajout des fonctions `boissonNombre`, `boissonAjouter` et `boissonCatalogueLiberer`.
+- Ajout d'une valeur de retour aux fonctions `boissonInitialiser` et `boissonAjouter` pour signaler une erreur.
+- Ajout de l'initialisation automatique des illustrations lors de l'ajout d'une boisson.
 - Ajout de la verification des pointeurs nuls et des erreurs d'allocation memoire.
 - Ajout de protections contre les debordements lors de l'ajout de boissons et de l'approvisionnement du stock.
 
