@@ -1,135 +1,201 @@
-#include "../headers/boisson.h"
+
+#include "boisson.h"
 
 #include <string.h>
-#include <stdio.h>
 #include <stdlib.h>
+#include <limits.h>
+#include <stdint.h>
 
-void boissonInitialiser(boisson catalogue[])
+int boissonNombre(const Catalogue *catalogue)
 {
-    catalogue[0] = (boisson)
-    {
-        .nom = "Cappuccino",
-        .prix = 80,
-        .stock = 0,
-        .illustration = {
-            { "█", "█", "█", "█" },
-            { "█", "█", "█", "█" },
-            { "█", "█", "█", "█" }
-        }
-    };
+	if (catalogue == NULL)
+	{
+		return 0;
+	}
 
-    catalogue[1] = (boisson)
-    {
-        .nom = "Expresso",
-        .prix = 70,
-        .stock = 0,
-        .illustration = {
-            { "█", "█", "█", "█" },
-            { "█", "█", "█", "█" },
-            { "█", "█", "█", "█" }
-        }
-    };
-
-    catalogue[2] = (boisson)
-    {
-        .nom = "Chocolat",
-        .prix = 120,
-        .stock = 0,
-        .illustration = {
-            { "█", "█", "█", "█" },
-            { "█", "█", "█", "█" },
-            { "█", "█", "█", "█" }
-        }
-    };
-
-    catalogue[3] = (boisson)
-    {
-        .nom = "The citron",
-        .prix = 110,
-        .stock = 0,
-        .illustration = {
-            { "█", "█", "█", "█" },
-            { "█", "█", "█", "█" },
-            { "█", "█", "█", "█" }
-        }
-    };
-
-    catalogue[4] = (boisson)
-    {
-        .nom = "Potage",
-        .prix = 180,
-        .stock = 0,
-        .illustration = {
-            { "█", "█", "█", "█" },
-            { "█", "█", "█", "█" },
-            { "█", "█", "█", "█" }
-        }
-    };
+	return catalogue->nombre;
 }
 
-int boissonDisponible(const boisson catalogue[], int index)
+int boissonAjouter(Catalogue *catalogue, const char nom[], int prix, int quantite)
 {
-    if (index < 0 || index >= NBBOISSON)
-    {
-        return 1;
-    }
+	if (catalogue == NULL || nom == NULL || nom[0] == '\0' || prix < 0 || quantite < 0)
+	{
+		return 1;
+	}
 
-    if (catalogue[index].stock > 0)
-    {
-        return 0;
-    }
+	if (strlen(nom) >= sizeof(catalogue->boissons[0].nom))
+	{
+		return 1;
+	}
 
-    return 1;
+	if (catalogue->nombre < 0 || catalogue->capacite < 0 || catalogue->nombre > catalogue->capacite)
+	{
+		return 1;
+	}
+
+	if (catalogue->nombre == catalogue->capacite)
+	{
+		if (catalogue->capacite > INT_MAX / 2)
+		{
+			return 1;
+		}
+
+		int nouvelleCapacite = catalogue->capacite == 0 ? 4 : catalogue->capacite * 2;
+
+		if ((size_t)nouvelleCapacite > SIZE_MAX / sizeof(boisson))
+		{
+			return 1;
+		}
+
+		boisson *nouveauCatalogue = realloc(
+			catalogue->boissons,
+			(size_t)nouvelleCapacite * sizeof(boisson)
+		);
+
+		if (nouveauCatalogue == NULL)
+		{
+			return 1;
+		}
+
+		catalogue->boissons = nouveauCatalogue;
+		catalogue->capacite = nouvelleCapacite;
+	}
+
+	int index = catalogue->nombre;
+
+	strcpy(catalogue->boissons[index].nom, nom);
+	catalogue->boissons[index].prix = prix;
+	catalogue->boissons[index].stock = quantite;
+
+	memset(
+		catalogue->boissons[index].illustration,
+		0,
+		sizeof(catalogue->boissons[index].illustration)
+	);
+
+	catalogue->nombre++;
+
+	return 0;
 }
 
-int boissonRetirerStock(boisson catalogue[], int index, int quantite)
+int boissonInitialiser(Catalogue *catalogue)
 {
-    if (boissonDisponible(catalogue, index))
-    {
-        return 1;
-    }
+	if (catalogue == NULL)
+	{
+		return 1;
+	}
 
-    if (catalogue[index].stock >= quantite)
-    {
-        catalogue[index].stock = catalogue[index].stock - quantite;
-        return 0;
-    }
+	catalogue->boissons = NULL;
+	catalogue->nombre = 0;
+	catalogue->capacite = 0;
 
-    return 1;
+	if (boissonAjouter(catalogue, "Cappuccino", 80, 0) != 0 ||
+		boissonAjouter(catalogue, "Expresso", 70, 0) != 0 ||
+		boissonAjouter(catalogue, "Chocolat", 120, 0) != 0 ||
+		boissonAjouter(catalogue, "The citron", 110, 0) != 0 ||
+		boissonAjouter(catalogue, "Potage", 180, 0) != 0)
+	{
+		boissonCatalogueLiberer(catalogue);
+		return 1;
+	}
+
+	for (int i = 0; i < catalogue->nombre; i++)
+	{
+		for (int ligne = 0; ligne < 3; ligne++)
+		{
+			for (int colonne = 0; colonne < 4; colonne++)
+			{
+				catalogue->boissons[i].illustration[ligne][colonne] = "█";
+			}
+		}
+	}
+
+	return 0;
 }
 
-int boissonApprovisionner(boisson catalogue[], int index, int quantite)
+void boissonCatalogueLiberer(Catalogue *catalogue)
 {
-    if (index < 0 || index >= NBBOISSON || quantite <= 0)
-    {
-        return 1;
-    }
+	if (catalogue == NULL)
+	{
+		return;
+	}
 
-    catalogue[index].stock = catalogue[index].stock + quantite;
-    
-    return 0;
+	free(catalogue->boissons);
+
+	catalogue->boissons = NULL;
+	catalogue->nombre = 0;
+	catalogue->capacite = 0;
 }
 
-int boissonDefinirStock(boisson catalogue[], int index, int quantite)
+int boissonDisponible(const Catalogue *catalogue, int index)
 {
-    if (index < 0 || index >= NBBOISSON || quantite < 0)
-    {
-        return 1;
-    }
+	if (catalogue == NULL || index < 0 || index >= catalogue->nombre)
+	{
+		return 1;
+	}
 
-    catalogue[index].stock = quantite;
+	if (catalogue->boissons[index].stock > 0)
+	{
+		return 0;
+	}
 
-    return 0;
+	return 1;
 }
 
-int boissonDefinirPrix(boisson catalogue[], int index, int prix)
+int boissonRetirerStock(Catalogue *catalogue, int index, int quantite)
 {
-    if (index < 0 || index >= NBBOISSON || prix < 0)
-    {
-        return 1;
-    }
+	if (catalogue == NULL || index < 0 || index >= catalogue->nombre || quantite <= 0)
+	{
+		return 1;
+	}
 
-    catalogue[index].prix = prix;
+	if (catalogue->boissons[index].stock < quantite)
+	{
+		return 1;
+	}
 
-    return 0;
+	catalogue->boissons[index].stock -= quantite;
+
+	return 0;
+}
+
+int boissonApprovisionner(Catalogue *catalogue, int index, int quantite)
+{
+	if (catalogue == NULL || index < 0 || index >= catalogue->nombre || quantite <= 0)
+	{
+		return 1;
+	}
+
+	if (catalogue->boissons[index].stock > INT_MAX - quantite)
+	{
+		return 1;
+	}
+
+	catalogue->boissons[index].stock += quantite;
+
+	return 0;
+}
+
+int boissonDefinirStock(Catalogue *catalogue, int index, int quantite)
+{
+	if (catalogue == NULL || index < 0 || index >= catalogue->nombre || quantite < 0)
+	{
+		return 1;
+	}
+
+	catalogue->boissons[index].stock = quantite;
+
+	return 0;
+}
+
+int boissonDefinirPrix(Catalogue *catalogue, int index, int prix)
+{
+	if (catalogue == NULL || index < 0 || index >= catalogue->nombre || prix < 0)
+	{
+		return 1;
+	}
+
+	catalogue->boissons[index].prix = prix;
+
+	return 0;
 }
