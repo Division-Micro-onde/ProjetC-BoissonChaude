@@ -97,21 +97,19 @@
 ### Ajouts
 
 - Ajout du module `stats` pour le suivi des ventes sur une semaine glissante.
-- Ajout du type `Stats` et du header `headers/stats.h`.
-- Ajout de la structure `Stats` contenant un tableau dynamique de ventes, le nombre de boissons suivies et l'indice `jourActuel`.
-- Ajout de `statsInitialiser` pour initialiser les statistiques selon le catalogue, allouer les ventes sur 7 jours et placer `jourActuel` au jour 0.
-- Ajout de `statsLiberer` pour liberer la memoire du tableau de ventes.
-- Ajout de `statsSynchroniserCatalogue` pour adapter le tableau de statistiques lorsqu'une boisson est ajoutee au catalogue.
+- Ajout de la structure `Stats` pour stocker les ventes des 7 jours, le nombre de boissons suivies et le jour courant.
+- Ajout de `statsInitialiser` pour mettre a zero les ventes et placer `jourActuel` au jour 0.
 - Ajout de `statsEnregistrerVente` pour incrementer le compteur de ventes d'une boisson au jour courant.
 - Ajout de `statsObtenirVentesJour` pour recuperer le tableau des ventes d'un jour donne.
 - Ajout de `statsObtenirVentesSemaine` pour recuperer les ventes des 7 jours.
 - Ajout de `statsCalculerRecettesJour` pour calculer le chiffre d'affaires d'un jour en centimes.
 - Ajout de `statsCalculerRecettesSemaine` pour calculer le chiffre d'affaires de la semaine en centimes.
-- Ajout de `statsNouveauJour` pour faire avancer le jour courant.
+- Ajout de `statsNouveauJour` pour faire avancer le jour courant (modulo 7) et remettre a zero le nouveau jour.
 - Ajout de `statsObtenirJourActuel` pour recuperer l'indice du jour courant (0=lundi ... 6=dimanche).
+- Ajout d'une allocation dynamique des ventes selon le nombre de boissons du catalogue.
+- Ajout de `statsLiberer` pour liberer la memoire des statistiques.
+- Ajout de `statsSynchroniserCatalogue` pour adapter les statistiques lors de l'ajout de boissons au catalogue.
+- Ajout de la conservation des ventes deja enregistrees lors de l'extension du catalogue.
 - Ajout de `statsObtenirNombreBoissons` pour recuperer le nombre de boissons suivies.
-
-### Modifications
-
-- Mise a jour des fonctions statistiques pour utiliser le catalogue dynamique et le nombre reel de boissons.
-- Mise a jour des validations afin de controler les pointeurs nuls, les indices, les tailles et les debordements numeriques.
+- Ajout d'une sauvegarde du prix de chaque boisson au moment de l'enregistrement d'une vente.
+- Ajout de validations sur les pointeurs, les allocations memoire, les indices et les debordements numeriques dans le module `stats`.
