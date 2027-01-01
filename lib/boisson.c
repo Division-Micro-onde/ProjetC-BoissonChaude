@@ -39,7 +39,10 @@ int boissonAjouter(Catalogue *catalogue, const char nom[], int prix, int quantit
 		{
 			return 1;
 		}
-
+    if (catalogue->boissons == NULL && catalogue->capacite != 0)
+    {
+        return 1;
+    }
 		int nouvelleCapacite = catalogue->capacite == 0 ? 4 : catalogue->capacite * 2;
 
 		if ((size_t)nouvelleCapacite > SIZE_MAX / sizeof(boisson))
@@ -63,24 +66,19 @@ int boissonAjouter(Catalogue *catalogue, const char nom[], int prix, int quantit
 
 	int index = catalogue->nombre;
 
-	strcpy(catalogue->boissons[index].nom, nom);
-	catalogue->boissons[index].prix = prix;
-	catalogue->boissons[index].stock = quantite;
+catalogue->boissons[index] = (boisson)
+{
+	.nom = "",
+	.prix = prix,
+	.stock = quantite,
+	.illustration = {
+		{ "█", "█", "█", "█" },
+		{ "█", "█", "█", "█" },
+		{ "█", "█", "█", "█" }
+	}
+};
 
-	catalogue->boissons[index].illustration[0][0] = "█";
-	catalogue->boissons[index].illustration[0][1] = "█";
-	catalogue->boissons[index].illustration[0][2] = "█";
-	catalogue->boissons[index].illustration[0][3] = "█";
-
-	catalogue->boissons[index].illustration[1][0] = "█";
-	catalogue->boissons[index].illustration[1][1] = "█";
-	catalogue->boissons[index].illustration[1][2] = "█";
-	catalogue->boissons[index].illustration[1][3] = "█";
-
-	catalogue->boissons[index].illustration[2][0] = "█";
-	catalogue->boissons[index].illustration[2][1] = "█";
-	catalogue->boissons[index].illustration[2][2] = "█";
-	catalogue->boissons[index].illustration[2][3] = "█";
+strcpy(catalogue->boissons[index].nom, nom);
 
 	catalogue->nombre++;
 
