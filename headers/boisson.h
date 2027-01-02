@@ -1,25 +1,37 @@
 #ifndef BOISSON_H
 #define BOISSON_H
 
-#define NBBOISSON 5 // Nombre de boisson disponibles ; Temporairement défini à 5 par défaut
-
-typedef struct {
-    char nom[30];
-    int prix;
-    int stock;
-    char *illustration[3][4];
+typedef struct
+{
+	char nom[30];
+	int prix;
+	int stock;
+	char *illustration[3][4];
 } boisson;
 
-void boissonInitialiser(boisson catalogue[]);
+typedef struct
+{
+	boisson *boissons;
+	int nombre;
+	int capacite;
+} catalogue;
 
-int boissonDisponible(const boisson catalogue[], int index);
+int boissonInitialiser(catalogue *index);
 
-int boissonRetirerStock(boisson catalogue[], int index, int quantite);
+void boissonCatalogueLiberer(catalogue *index);
 
-int boissonApprovisionner(boisson catalogue[], int index, int quantite);
+int boissonNombre(const catalogue *index);
 
-int boissonDefinirStock(boisson catalogue[], int index, int quantite);
+int boissonAjouter(catalogue *index, const char nom[], int prix, int quantite);
 
-int boissonDefinirPrix(boisson catalogue[], int index, int prix);
+int boissonDisponible(const catalogue *index, int position);
 
-#endif  
+int boissonRetirerStock(catalogue *index, int position, int quantite);
+
+int boissonApprovisionner(catalogue *index, int position, int quantite);
+
+int boissonDefinirStock(catalogue *index, int position, int quantite);
+
+int boissonDefinirPrix(catalogue *index, int position, int prix);
+
+#endif

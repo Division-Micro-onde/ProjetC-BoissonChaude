@@ -1,4 +1,4 @@
-# Changelog
+Mark# Changelog
 
 
 ## 2026-12-24 / V0.01
@@ -33,7 +33,7 @@
 
 ### Ajouts
 
-- Ajout d'un Makefile Linux avec les cibles `all` et `clean`.
+Renommer Catalogue en catalo- Ajout d'un Makefile Linux avec les cibles `all` et `clean`.
 - Compilation des fichiers `.o` dans le dossier `bin/`.
 - Placement de l'executable dans le dossier `bin/`.
 - Compilation avec les options GCC `-Wall -Wextra`.
@@ -54,3 +54,28 @@
 
 ## Modification
 - Amélioration et optimisation de `Makefile`.
+
+## 2027-01-01 / V0.2.1
+
+### Ajouts
+
+- Ajout d'un catalogue dynamique de boissons avec gestion de sa capacite.
+- Ajout du type `Catalogue` regroupant le tableau dynamique de boissons, leur nombre et leur capacite.
+- Ajout des fonctions `boissonNombre`, `boissonAjouter` et `boissonCatalogueLiberer`.
+- Ajout d'une valeur de retour aux fonctions `boissonInitialiser` et `boissonAjouter` pour signaler une erreur.
+- Ajout de l'initialisation automatique des illustrations lors de l'ajout d'une boisson.
+- Ajout de la verification des pointeurs nuls et des erreurs d'allocation memoire.
+- Ajout de protections contre les debordements lors de l'ajout de boissons et de l'approvisionnement du stock.
+
+### Modifications
+
+- Remplacement du tableau statique de cinq boissons par une structure `Catalogue` contenant les boissons, leur nombre et leur capacite.
+- Adaptation des fonctions du module boisson pour utiliser le catalogue dynamique.
+- Amelioration des validations des index, des quantites, des prix et des noms de boissons.
+- Remplacement de l'initialisation directe du tableau par l'ajout dynamique des boissons du catalogue.
+
+### Corrections
+
+- Correction de la gestion du stock lors du retrait et de l'approvisionnement.
+- Correction des acces hors limites dans les operations sur les boissons.
+- Liberation explicite de la memoire allouee au catalogue.
