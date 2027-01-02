@@ -18,16 +18,13 @@ int ajouterCaisse(int montant, Caisse etatCaisse);
 // Retire une piece de la caisse (0 si reussi, 1 si erreur)
 int enleverCaisse(int montant, Caisse etatCaisse);
 
-// Encaisse un montant et met a jour le total deja recu
-// montant et prix en euros, montantTotal en centimes
-// Retourne 0 si le prix est atteint, 1 s'il ne l'est pas ou si la piece est refusee
 int encaissement(int montant, int *montantTotal,
                  int prix, Caisse etatCaisse);
 
 // Verifie si le rendu est possible sans modifier la caisse
 int renduPossible(int montantTotal, int prix, Caisse etatCaisse);
 
-// Effectue le remboursement (1 si effectue, 0 sinon)
+// Effectue le remboursement (0 si effectue, 1 sinon)
 int remboursement(int montantTotal, int prix, Caisse etatCaisse);
 
 #endif

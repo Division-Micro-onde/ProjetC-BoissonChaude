@@ -131,10 +131,10 @@ int enleverCaisse(int montant, Caisse etatCaisse) {
 }
 
 int encaissement(int montant, int *montantTotal, int prix, Caisse etatCaisse) {
-    if (montantTotal == NULL || *montantTotal < 0) {
+    if (montantTotal == NULL || *montantTotal < 0 || *montantTotal%5 !=0) {
         return 1; // erreur
     }
-    if (estValide(montant) == 1) { //  on verifie si le montant insere est valide ou non
+    if (ajouterCaisse(montant, etatCaisse) != 0) { // on ajoute la piece a la caisse
         return 1; // erreur : piece refusee
     }
     *montantTotal += montant;
