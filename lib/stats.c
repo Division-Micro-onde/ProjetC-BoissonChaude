@@ -55,7 +55,7 @@ static void statsEtatDetruire(Stats *stats)
 
 static int statsEtatInitialiser(
     Stats *stats,
-    const Catalogue *catalogue,
+    const catalogue *index,
     int nombreBoissons
 )
 {
@@ -91,10 +91,10 @@ static int statsEtatInitialiser(
     {
         for (int boisson = 0; boisson < nombreBoissons; boisson++)
         {
-            size_t index =
+            size_t prixIndex =
                 (size_t)jour * (size_t)nombreBoissons + (size_t)boisson;
 
-            etat->prix[index] = catalogue->boissons[boisson].prix;
+            etat->prix[prixIndex] = index->boissons[boisson].prix;
         }
     }
 
@@ -106,7 +106,7 @@ static int statsEtatInitialiser(
     return 0;
 }
 
-int statsInitialiser(Stats *stats, const Catalogue *catalogue)
+int statsInitialiser(Stats *stats, const catalogue *index)
 {
     if (stats == NULL)
     {
@@ -117,19 +117,19 @@ int statsInitialiser(Stats *stats, const Catalogue *catalogue)
     stats->nombreBoissons = 0;
     stats->jourActuel = 0;
 
-    if (catalogue == NULL)
+    if (index == NULL)
     {
         return 1;
     }
 
-    int nombre = boissonNombre(catalogue);
+    int nombre = boissonNombre(index);
 
     if (nombre < 0)
     {
         return 1;
     }
 
-    if (nombre > 0 && catalogue->boissons == NULL)
+    if (nombre > 0 && index->boissons == NULL)
     {
         return 1;
     }
@@ -152,7 +152,7 @@ int statsInitialiser(Stats *stats, const Catalogue *catalogue)
         }
     }
 
-    if (statsEtatInitialiser(stats, catalogue, nombre) != 0)
+    if (statsEtatInitialiser(stats, index, nombre) != 0)
     {
         free(stats->ventes);
         stats->ventes = NULL;
@@ -180,21 +180,21 @@ void statsLiberer(Stats *stats)
     stats->jourActuel = 0;
 }
 
-int statsSynchroniserCatalogue(Stats *stats, const Catalogue *catalogue)
+int statsSynchroniserCatalogue(Stats *stats, const catalogue *index)
 {
-    if (stats == NULL || catalogue == NULL)
+    if (stats == NULL || index == NULL)
     {
         return 1;
     }
 
-    int nouveauNombre = boissonNombre(catalogue);
+    int nouveauNombre = boissonNombre(index);
 
     if (nouveauNombre < 0)
     {
         return 1;
     }
 
-    if (nouveauNombre > 0 && catalogue->boissons == NULL)
+    if (nouveauNombre > 0 && index->boissons == NULL)
     {
         return 1;
     }
@@ -208,7 +208,7 @@ int statsSynchroniserCatalogue(Stats *stats, const Catalogue *catalogue)
     {
         if (nouveauNombre > 0 && statsEtatTrouver(stats) == NULL)
         {
-            if (statsEtatInitialiser(stats, catalogue, nouveauNombre) != 0)
+            if (statsEtatInitialiser(stats, index, nouveauNombre) != 0)
             {
                 return 1;
             }
@@ -308,11 +308,11 @@ int statsSynchroniserCatalogue(Stats *stats, const Catalogue *catalogue)
                  boisson < nouveauNombre;
                  boisson++)
             {
-                size_t index =
+                size_t prixIndex =
                     (size_t)jour * (size_t)nouveauNombre
                     + (size_t)boisson;
 
-                nouveauxPrix[index] = catalogue->boissons[boisson].prix;
+                nouveauxPrix[prixIndex] = index->boissons[boisson].prix;
             }
         }
 
@@ -331,14 +331,14 @@ int statsSynchroniserCatalogue(Stats *stats, const Catalogue *catalogue)
     return 0;
 }
 
-int statsEnregistrerVente(Stats *stats, const Catalogue *catalogue, int indexBoisson)
+int statsEnregistrerVente(Stats *stats, const catalogue *index, int indexBoisson)
 {
-    if (stats == NULL || catalogue == NULL)
+    if (stats == NULL || index == NULL)
     {
         return 1;
     }
 
-    if (statsSynchroniserCatalogue(stats, catalogue) != 0)
+    if (statsSynchroniserCatalogue(stats, index) != 0)
     {
         return 1;
     }
@@ -353,16 +353,16 @@ int statsEnregistrerVente(Stats *stats, const Catalogue *catalogue, int indexBoi
         return 1;
     }
 
-    size_t index =
+    size_t venteIndex =
         (size_t)stats->jourActuel * (size_t)stats->nombreBoissons
         + (size_t)indexBoisson;
 
-    if (stats->ventes[index] == INT_MAX)
+    if (stats->ventes[venteIndex] == INT_MAX)
     {
         return 1;
     }
 
-    stats->ventes[index]++;
+    stats->ventes[venteIndex]++;
 
     EtatPrixStats *etat = statsEtatTrouver(stats);
 
@@ -372,7 +372,7 @@ int statsEnregistrerVente(Stats *stats, const Catalogue *catalogue, int indexBoi
             (size_t)stats->jourActuel * (size_t)stats->nombreBoissons
             + (size_t)indexBoisson;
 
-        etat->prix[indexPrix] = catalogue->boissons[indexBoisson].prix;
+        etat->prix[indexPrix] = index->boissons[indexBoisson].prix;
     }
 
     return 0;
@@ -446,10 +446,10 @@ int statsObtenirVentesSemaine(const Stats *stats, int *ventesSemaine)
 long statsCalculerRecettesJour(
     const Stats *stats,
     int jour,
-    const Catalogue *catalogue
+    const catalogue *index
 )
 {
-    if (stats == NULL || catalogue == NULL)
+    if (stats == NULL || index == NULL)
     {
         return -1;
     }
@@ -464,7 +464,7 @@ long statsCalculerRecettesJour(
         return -1;
     }
 
-    if (boissonNombre(catalogue) != stats->nombreBoissons)
+    if (boissonNombre(index) != stats->nombreBoissons)
     {
         return -1;
     }
@@ -474,7 +474,7 @@ long statsCalculerRecettesJour(
         return 0;
     }
 
-    if (stats->ventes == NULL || catalogue->boissons == NULL)
+    if (stats->ventes == NULL || index->boissons == NULL)
     {
         return -1;
     }
@@ -483,20 +483,20 @@ long statsCalculerRecettesJour(
 
     for (int boisson = 0; boisson < stats->nombreBoissons; boisson++)
     {
-        size_t index =
+        size_t venteIndex =
             (size_t)jour * (size_t)stats->nombreBoissons + (size_t)boisson;
 
-        int nombreVentes = stats->ventes[index];
+        int nombreVentes = stats->ventes[venteIndex];
         int prix;
         EtatPrixStats *etat = statsEtatTrouver(stats);
 
         if (etat != NULL)
         {
-            prix = etat->prix[index];
+            prix = etat->prix[venteIndex];
         }
         else
         {
-            prix = catalogue->boissons[boisson].prix;
+            prix = index->boissons[boisson].prix;
         }
 
         if (nombreVentes < 0 || prix < 0)
@@ -524,23 +524,23 @@ long statsCalculerRecettesJour(
 
 int statsCalculerRecettesSemaine(
     const Stats *stats,
-    const Catalogue *catalogue,
+    const catalogue *index,
     long recettesParJour[]
 )
 {
-    if (stats == NULL || catalogue == NULL || recettesParJour == NULL)
+    if (stats == NULL || index == NULL || recettesParJour == NULL)
     {
         return 1;
     }
 
-    if (boissonNombre(catalogue) != stats->nombreBoissons)
+    if (boissonNombre(index) != stats->nombreBoissons)
     {
         return 1;
     }
 
     for (int jour = 0; jour < 7; jour++)
     {
-        long recette = statsCalculerRecettesJour(stats, jour, catalogue);
+        long recette = statsCalculerRecettesJour(stats, jour, index);
 
         if (recette < 0)
         {
