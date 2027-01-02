@@ -79,3 +79,16 @@ Renommer Catalogue en catalo- Ajout d'un Makefile Linux avec les cibles `all` et
 - Correction de la gestion du stock lors du retrait et de l'approvisionnement.
 - Correction des acces hors limites dans les operations sur les boissons.
 - Liberation explicite de la memoire allouee au catalogue.
+
+## 2027-01-02
+
+### Ajouts
+
+- Ajout de la fonction publique `catalogueValide` pour verifier la coherence d'un catalogue.
+- Verification du pointeur `boissons`, du nombre de boissons et de la capacite du catalogue.
+- Protection contre les doubles initialisations d'un catalogue deja initialise.
+
+### Modifications
+
+- Centralisation des validations du catalogue dans `catalogueValide`.
+- Utilisation de `catalogueValide` dans les operations du module boisson.
