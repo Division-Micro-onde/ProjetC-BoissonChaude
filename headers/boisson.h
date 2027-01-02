@@ -14,24 +14,24 @@ typedef struct
 	boisson *boissons;
 	int nombre;
 	int capacite;
-} Catalogue;
+} catalogue;
 
-int boissonInitialiser(Catalogue *catalogue);
+int boissonInitialiser(catalogue *index);
 
-void boissonCatalogueLiberer(Catalogue *catalogue);
+void boissonCatalogueLiberer(catalogue *index);
 
-int boissonNombre(const Catalogue *catalogue);
+int boissonNombre(const catalogue *index);
 
-int boissonAjouter(Catalogue *catalogue, const char nom[], int prix, int quantite);
+int boissonAjouter(catalogue *index, const char nom[], int prix, int quantite);
 
-int boissonDisponible(const Catalogue *catalogue, int index);
+int boissonDisponible(const catalogue *index, int position);
 
-int boissonRetirerStock(Catalogue *catalogue, int index, int quantite);
+int boissonRetirerStock(catalogue *index, int position, int quantite);
 
-int boissonApprovisionner(Catalogue *catalogue, int index, int quantite);
+int boissonApprovisionner(catalogue *index, int position, int quantite);
 
-int boissonDefinirStock(Catalogue *catalogue, int index, int quantite);
+int boissonDefinirStock(catalogue *index, int position, int quantite);
 
-int boissonDefinirPrix(Catalogue *catalogue, int index, int prix);
+int boissonDefinirPrix(catalogue *index, int position, int prix);
 
 #endif
