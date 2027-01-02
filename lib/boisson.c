@@ -6,9 +6,37 @@
 #include <limits.h>
 #include <stdint.h>
 
+int catalogueValide(const catalogue *index)
+{
+	if (index == NULL ||
+		index->nombre < 0 ||
+		index->capacite < 0 ||
+		index->nombre > index->capacite)
+	{
+		return 0;
+	}
+
+	if (index->nombre > 0 && index->boissons == NULL)
+	{
+		return 0;
+	}
+
+	if (index->capacite > 0 && index->boissons == NULL)
+	{
+		return 0;
+	}
+
+	if (index->capacite == 0 && index->boissons != NULL)
+	{
+		return 0;
+	}
+
+	return 1;
+}
+
 int boissonNombre(const catalogue *index)
 {
-	if (index == NULL)
+	if (!catalogueValide(index))
 	{
 		return 0;
 	}
@@ -18,17 +46,12 @@ int boissonNombre(const catalogue *index)
 
 int boissonAjouter(catalogue *index, const char nom[], int prix, int quantite)
 {
-	if (index == NULL || nom == NULL || nom[0] == '\0' || prix < 0 || quantite < 0)
+	if (!catalogueValide(index) || nom == NULL || nom[0] == '\0' || prix < 0 || quantite < 0)
 	{
 		return 1;
 	}
 
 	if (strlen(nom) >= sizeof(index->boissons[0].nom))
-	{
-		return 1;
-	}
-
-	if (index->nombre < 0 || index->capacite < 0 || index->nombre > index->capacite)
 	{
 		return 1;
 	}
@@ -39,10 +62,7 @@ int boissonAjouter(catalogue *index, const char nom[], int prix, int quantite)
 		{
 			return 1;
 		}
-    if (index->boissons == NULL && index->capacite != 0)
-    {
-        return 1;
-    }
+
 		int nouvelleCapacite = index->capacite == 0 ? 4 : index->capacite * 2;
 
 		if ((size_t)nouvelleCapacite > SIZE_MAX / sizeof(boisson))
@@ -92,6 +112,11 @@ int boissonInitialiser(catalogue *index)
 		return 1;
 	}
 
+	if (index->boissons != NULL || index->nombre != 0 || index->capacite != 0)
+	{
+		return 1;
+	}
+
 	index->boissons = NULL;
 	index->nombre = 0;
 	index->capacite = 0;
@@ -125,7 +150,7 @@ void boissonCatalogueLiberer(catalogue *index)
 
 int boissonDisponible(const catalogue *index, int position)
 {
-	if (index == NULL || position < 0 || position >= index->nombre)
+	if (!catalogueValide(index) || position < 0 || position >= index->nombre)
 	{
 		return 1;
 	}
@@ -140,7 +165,7 @@ int boissonDisponible(const catalogue *index, int position)
 
 int boissonRetirerStock(catalogue *index, int position, int quantite)
 {
-	if (index == NULL || position < 0 || position >= index->nombre || quantite <= 0)
+	if (!catalogueValide(index) || position < 0 || position >= index->nombre || quantite <= 0)
 	{
 		return 1;
 	}
@@ -157,7 +182,7 @@ int boissonRetirerStock(catalogue *index, int position, int quantite)
 
 int boissonApprovisionner(catalogue *index, int position, int quantite)
 {
-	if (index == NULL || position < 0 || position >= index->nombre || quantite <= 0)
+	if (!catalogueValide(index) || position < 0 || position >= index->nombre || quantite <= 0)
 	{
 		return 1;
 	}
@@ -174,7 +199,7 @@ int boissonApprovisionner(catalogue *index, int position, int quantite)
 
 int boissonDefinirStock(catalogue *index, int position, int quantite)
 {
-	if (index == NULL || position < 0 || position >= index->nombre || quantite < 0)
+	if (!catalogueValide(index) || position < 0 || position >= index->nombre || quantite < 0)
 	{
 		return 1;
 	}
@@ -186,7 +211,7 @@ int boissonDefinirStock(catalogue *index, int position, int quantite)
 
 int boissonDefinirPrix(catalogue *index, int position, int prix)
 {
-	if (index == NULL || position < 0 || position >= index->nombre || prix < 0)
+	if (!catalogueValide(index) || position < 0 || position >= index->nombre || prix < 0)
 	{
 		return 1;
 	}
