@@ -1,4 +1,4 @@
-# Changelog
+Mark# Changelog
 
 
 ## 2026-12-24 / V0.01
@@ -33,7 +33,7 @@
 
 ### Ajouts
 
-- Ajout d'un Makefile Linux avec les cibles `all` et `clean`.
+Renommer Catalogue en catalo- Ajout d'un Makefile Linux avec les cibles `all` et `clean`.
 - Compilation des fichiers `.o` dans le dossier `bin/`.
 - Placement de l'executable dans le dossier `bin/`.
 - Compilation avec les options GCC `-Wall -Wextra`.
