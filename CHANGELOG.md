@@ -60,12 +60,30 @@ Renommer Catalogue en catalo- Ajout d'un Makefile Linux avec les cibles `all` et
 ### Ajouts
 
 - Ajout d'un catalogue dynamique de boissons avec gestion de sa capacite.
-- Ajout du type `Catalogue` regroupant le tableau dynamique de boissons, leur nombre et leur capacite.
+- Ajout du type `catalogue` regroupant le tableau dynamique de boissons, leur nombre et leur capacite.
 - Ajout des fonctions `boissonNombre`, `boissonAjouter` et `boissonCatalogueLiberer`.
 - Ajout d'une valeur de retour aux fonctions `boissonInitialiser` et `boissonAjouter` pour signaler une erreur.
 - Ajout de l'initialisation automatique des illustrations lors de l'ajout d'une boisson.
 - Ajout de la verification des pointeurs nuls et des erreurs d'allocation memoire.
 - Ajout de protections contre les debordements lors de l'ajout de boissons et de l'approvisionnement du stock.
+- Ajout du module `stats` pour le suivi des ventes sur une semaine glissante.
+- Ajout de la structure `Stats` pour stocker les ventes des 7 jours, le nombre de boissons suivies et le jour courant.
+- Ajout de `statsInitialiser` pour mettre a zero les ventes et placer `jourActuel` au jour 0.
+- Ajout de `statsEnregistrerVente` pour incrementer le compteur de ventes d'une boisson au jour courant.
+- Ajout de `statsObtenirVentesJour` pour recuperer le tableau des ventes d'un jour donne.
+- Ajout de `statsObtenirVentesSemaine` pour recuperer les ventes des 7 jours.
+- Ajout de `statsCalculerRecettesJour` pour calculer le chiffre d'affaires d'un jour en centimes.
+- Ajout de `statsCalculerRecettesSemaine` pour calculer le chiffre d'affaires de la semaine en centimes.
+- Ajout de `statsNouveauJour` pour faire avancer le jour courant (modulo 7) et remettre a zero le nouveau jour.
+- Ajout de `statsObtenirJourActuel` pour recuperer l'indice du jour courant (0=lundi ... 6=dimanche).
+- Ajout d'une allocation dynamique des ventes selon le nombre de boissons du catalogue.
+- Ajout de `statsLiberer` pour liberer la memoire des statistiques.
+- Ajout de `statsSynchroniserCatalogue` pour adapter les statistiques lors de l'ajout de boissons au catalogue.
+- Ajout de la conservation des ventes deja enregistrees lors de l'extension du catalogue.
+- Ajout de `statsObtenirNombreBoissons` pour recuperer le nombre de boissons suivies.
+- Ajout d'une sauvegarde du prix de chaque boisson au moment de l'enregistrement d'une vente.
+- Ajout de validations sur les pointeurs, les allocations memoire, les indices et les debordements numeriques dans le module `stats`.
+
 
 ### Modifications
 
