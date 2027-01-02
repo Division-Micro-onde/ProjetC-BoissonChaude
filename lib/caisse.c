@@ -18,37 +18,37 @@ int estDisponible(int montant, Caisse etatCaisse) {
     switch(montant) {
         case 200:
             if (etatCaisse[0] > 0) {
-                return 1; // disponible
+                return 0; // disponible
             }
             break;
         case 100:
             if (etatCaisse[1] > 0) {
-                return 1; // disponible
+                return 0; // disponible
             }
             break;
         case 50:
             if (etatCaisse[2] > 0) {
-                return 1; // disponible
+                return 0; // disponible
             }
             break;
         case 20:
             if (etatCaisse[3] > 0) {
-                return 1; // disponible
+                return 0; // disponible
             }
             break;
         case 10:
             if (etatCaisse[4] > 0) {
-                return 1; // disponible
+                return 0; // disponible
             }
             break;
         case 5:
             if (etatCaisse[5] > 0) {
-                return 1; // disponible
+                return 0; // disponible
             }
             break;
         default:
-            return 0; // piece incorrecte
-    return 0; // piece correcte mais non disponible
+            return 1; // piece incorrecte
+    return 1; // piece correcte mais non disponible
     }
 }
 
@@ -68,8 +68,8 @@ int estValide(int montant) {
         case 5:
             break;
         default:
-            return 0; // invalide
-    return 1; // valide
+            return 1; // invalide
+    return 0; // valide
     }
 }
 
@@ -95,15 +95,15 @@ int ajouterCaisse(int montant, Caisse etatCaisse) {
             etatCaisse[5]++;
             break;
         default:
-            return 0; // erreur
+            return 1; // erreur
     }
-    return 1;
+    return 0;
 }
 
 int enleverCaisse(int montant, Caisse etatCaisse) {
     // retirer de la caisse la piece donnee
-    if (!estDisponible(montant, etatCaisse)) {
-        return 0; // erreur : plus en stock
+    if (estDisponible(montant, etatCaisse)) { // si ce n'est pas disponible
+        return 1; // erreur : plus en stock
     }
     switch(montant) {
         case 200:
@@ -125,45 +125,44 @@ int enleverCaisse(int montant, Caisse etatCaisse) {
             etatCaisse[5]--;
             break;
         default:
-            return 0; // erreur
+            return 1; // erreur
     }
-    return 1;
+    return 0;
 }
 
 int encaissement(int montant, int *montantTotal, int prix, Caisse etatCaisse) {
-    if (*montantTotal < 0 || montantTotal == NULL) {
-        return 0; // erreur
+    if (montantTotal == NULL || *montantTotal < 0) {
+        return 1; // erreur
     }
-    if (estValide(montant) == 0) { //  on verifie si le montant insere est valide
-        return 0; // erreur : piece refusee
+    if (estValide(montant) == 1) { //  on verifie si le montant insere est valide ou non
+        return 1; // erreur : piece refusee
     }
     *montantTotal += montant;
     if (*montantTotal < prix) {
         // si le total est inferieur au prix, on donne le montant restant a encaisser
         int prixRestant = prix - *montantTotal;
-        return 1;
-    } else if (*montantTotal > prix) {
-        // si le montant est superieur au prix, on affiche le montant a rendre
+        return 0;
+    } else {
+        // si le montant est superieur ou egal au prix, on affiche le montant a rendre
         int monnaie = *montantTotal - prix;
-        return 1; // remboursement a faire
+        return 0; // remboursement a faire
     }
-    return 1; // pas de remboursement a faire
 }
 
 // essaie de rendre la monnaie avec les pieces a partir de l'indice i
 // en cas d'echec, la caisse reste intacte
 int essayerRendu(int monaie, Caisse etatCaisse, int i) {
     if (monaie == 0) {
-        return 1; // rendu possible
+        return 0; // rendu possible
     }
     if (i >= 6) {
-        return 0; // rendu impossible
+        return 1; // rendu impossible
     }
-    int piece = valeurPieces[i]; // piece en euros
-    if (monaie >= valeurPieces[i] && estDisponible(piece, etatCaisse)) {
+    int piece = valeurPieces[i]; // piece en centimes
+    if (monaie >= piece && estDisponible(piece, etatCaisse) == 0) {
         enleverCaisse(piece, etatCaisse); // on retire la piece de la caisse
-        if (essayerRendu(monaie - valeurPieces[i], etatCaisse, i)) {
-            return 1;
+        if (essayerRendu(monaie - piece, etatCaisse, i) == 0) {
+            return 0; // rendu reussi
         }
         ajouterCaisse(piece, etatCaisse); // essai rate : on remet la piece
     }
@@ -173,8 +172,8 @@ int essayerRendu(int monaie, Caisse etatCaisse, int i) {
 int renduPossible(int montantTotal, int prix, Caisse etatCaisse) {
     // verifie si le rendu est possible avec les pieces disponibles dans la caisse
     int monaie = montantTotal - prix; // montant a rendre en centimes
-    if (estValide(monaie) == 0) { // on verifie si le montant a rendre est valide
-        return 0;
+    if (monaie < 0 || monaie % 5 != 0) {
+        return 1; // rendu impossible
     }
     // on utilise une copie de la caisse pour ne pas modifier l'etat de la caisse originale
     Caisse copieEtatCaisse;
@@ -183,12 +182,12 @@ int renduPossible(int montantTotal, int prix, Caisse etatCaisse) {
     }
     return essayerRendu(monaie, copieEtatCaisse, 0);
 }
-
+ 
 int remboursement(int montantTotal, int prix, Caisse etatCaisse) {
     // remboursement d'un montant donne en utilisant les pieces disponibles dans la caisse
     int monaie = montantTotal - prix; // montant a rendre en centimes
-    if (!renduPossible(montantTotal, prix, etatCaisse)) {
-        return 0; // remboursement impossible
+    if (renduPossible(montantTotal, prix, etatCaisse) != 0) {
+        return 1; // remboursement impossible
     }
-    return essayerRendu(monaie, etatCaisse, 0); // 1 : remboursement effectue
+    return essayerRendu(monaie, etatCaisse, 0);
 }
